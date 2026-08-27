@@ -4,6 +4,17 @@ Next.js 16 (App Router) + TypeScript + Tailwind CSS v4. Implementacja makiety
 **WEB_SD** z Figmy, mobile-first, plus strona design systemu dla marek
 **Sport Data** i **SD Park**.
 
+## Podgląd online
+
+**https://agalapinska.github.io/sd-design-system/design-system/**
+
+Strona jedzie na GitHub Pages z workflow `.github/workflows/deploy.yml` — każdy
+push na `main` przebudowuje eksport statyczny. Repozytorium jest publiczne
+(Pages na darmowym koncie inaczej nie działa), ale sama strona jest wyłączona
+z indeksowania: `robots.txt` blokuje roboty, a każda podstrona ma
+`<meta name="robots" content="noindex, nofollow">`. To materiał roboczy — kto ma
+link, ten wejdzie, ale w wyszukiwarce się nie pojawi.
+
 ## Uruchomienie
 
 ```bash
@@ -11,6 +22,15 @@ npm run dev
 ```
 
 Strona główna: `http://localhost:3000` · Design system: `http://localhost:3000/design-system`
+
+Build produkcyjny pod Pages (z prefiksem ścieżki) odtworzysz lokalnie tak:
+
+```bash
+GITHUB_PAGES=true NEXT_PUBLIC_BASE_PATH=/sd-design-system npm run build
+```
+
+Wynik ląduje w `out/`. `next/image` nie dokleja `basePath` do plików z `public/`,
+dlatego prefiks dodaje własny loader — `src/lib/image-loader.ts`.
 
 ## Struktura
 
