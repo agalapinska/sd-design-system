@@ -17,7 +17,9 @@ import re
 import sys
 from pathlib import Path
 
-GUIDE_COLORS = {"#007aff", "#ff3b30", "#e5e5e5"}
+# Kolory, które nigdy nie należą do rysunku: prowadnice siatki (niebieska,
+# czerwona), podkład siatki oraz tło płótna i obszaru roboczego Figmy.
+GUIDE_COLORS = {"#007aff", "#ff3b30", "#e5e5e5", "#1e1e1e", "#444444"}
 BRAND = "#ED7C00"
 ORANGE_ALIASES = {"#eb7503", "#ed7c00", "#f1942f"}
 
@@ -59,25 +61,71 @@ def drop_elements_with_guide_colors(svg: str) -> str:
     )
 
 
+def drop_background_rects(svg: str) -> str:
+    """
+    Usuwa prostokąty tła: podkład na pełne płótno i kafel, w który ikona jest
+    wstawiona w makiecie. Kafel dodajemy w kodzie, więc w pliku jest zbędny —
+    inaczej ikona nie działa na ciemnym tle. Pomarańczowe wypełnienia zostają:
+    część ikon ma wariant pełny i wtedy prostokąt jest częścią rysunku.
+    """
+    head = re.search(r'<svg[^>]*width="([\d.]+)"[^>]*height="([\d.]+)"', svg)
+    if not head:
+        return svg
+    canvas_w, canvas_h = float(head.group(1)), float(head.group(2))
+
+    def maybe_drop(match: re.Match[str]) -> str:
+        tag = match.group(0)
+        fill = re.search(r'fill="([^"]+)"', tag)
+        if fill and fill.group(1).lower() in ORANGE_ALIASES:
+            return tag
+        def num(attr: str, default: float = 0.0) -> float:
+            m = re.search(rf'{attr}="(-?[\d.]+)"', tag)
+            return float(m.group(1)) if m else default
+        x, y = num("x"), num("y")
+        w, h = num("width", -1), num("height", -1)
+        covers = x <= 0 and y <= 0 and w >= canvas_w and h >= canvas_h
+        return "" if covers else tag
+
+    return re.sub(r"<rect\b[^>]*/>", maybe_drop, svg)
+
+
+def protect_defs(svg: str) -> tuple[str, list[str]]:
+    """
+    Wyjmuje bloki <defs> spod czyszczenia. Siedzą w nich m.in. maski
+    przycinające — usunięcie prostokąta z <clipPath> przycina całą ikonę
+    do zera i plik renderuje się jako pusty.
+    """
+    stash: list[str] = []
+
+    def take(match: re.Match[str]) -> str:
+        stash.append(match.group(0))
+        return f"<!--defs{len(stash) - 1}-->"
+
+    return re.sub(r"<defs>.*?</defs>", take, svg, flags=re.DOTALL), stash
+
+
+def restore_defs(svg: str, stash: list[str]) -> str:
+    for i, block in enumerate(stash):
+        svg = svg.replace(f"<!--defs{i}-->", block)
+    return svg
+
+
 def clean(path: Path) -> tuple[bool, str]:
     svg = path.read_text()
     original = svg
+    svg, defs = protect_defs(svg)
 
     svg = drop_group(svg, 'id="App Icon Grid"')
     svg = drop_group(svg, 'id="Grid"')
     svg = drop_elements_with_guide_colors(svg)
-    # podkład na pełne płótno — ikona ma działać na dowolnym tle
-    svg = re.sub(
-        r'<rect[^>]*width="167"[^>]*height="167"[^>]*fill="(?:white|#[Ff]{6})"[^>]*/>',
-        "",
-        svg,
-    )
+    svg = drop_background_rects(svg)
 
     # jeden pomarańcz w całym zestawie
     for alias in ORANGE_ALIASES:
         svg = re.sub(alias, BRAND, svg, flags=re.IGNORECASE)
 
-    # nieużywane definicje clipPath po usunięciu siatki
+    svg = restore_defs(svg, defs)
+    # puste definicje po usunięciu siatki
     svg = re.sub(r"<defs>\s*</defs>", "", svg)
     # puste grupy
     for _ in range(4):

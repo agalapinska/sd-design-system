@@ -545,7 +545,7 @@ export default function DesignSystemPage() {
         title="Zestaw brandowy"
         lead="Dwadzieścia cztery ikony wyeksportowane z brandbooka i wyczyszczone z siatki konstrukcyjnej — w pliku źródłowym każda miała pod spodem niebieskie i czerwone prowadnice, przez które była nieczytelna. Zostały same rysunki, wszystkie w jednym pomarańczu."
       >
-        <SubHeading note="Nazwy plików są po polsku, bez odmiany; w kodzie sięgamy po nie przez /img/icons/<nazwa>.svg. Wyjątek w zestawie: „Szkolenia i konsultacje” istnieje w brandbooku tylko w wersji pełnej (wypełnienie zamiast kreski) — do przerysowania jako ikona liniowa.">
+        <SubHeading note="Nazwy plików są po polsku, bez odmiany; w kodzie sięgamy po nie przez /img/icons/<nazwa>.svg. Cały zestaw jest liniowy i jednokolorowy — wersji pełnych (wypełnienie zamiast kreski) nie używamy.">
           Ikony brandowe
         </SubHeading>
         <ul className="mb-10 grid grid-cols-2 gap-px border border-[#e0e0e0] bg-[#e0e0e0] sm:grid-cols-3 lg:grid-cols-4">
