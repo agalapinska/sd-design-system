@@ -1,36 +1,119 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sport Data — strona i design system
 
-## Getting Started
+Next.js 16 (App Router) + TypeScript + Tailwind CSS v4. Implementacja makiety
+**WEB_SD** z Figmy, mobile-first, plus strona design systemu dla marek
+**Sport Data** i **SD Park**.
 
-First, run the development server:
+## Uruchomienie
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Strona główna: `http://localhost:3000` · Design system: `http://localhost:3000/design-system`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Struktura
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+  app/
+    layout.tsx              # html/body, fonty (Roboto, Inter), metadane
+    globals.css             # tokeny @theme + utilities container-page / section-y
+    (site)/                 # publiczna strona: Navbar + treść + Footer
+      layout.tsx
+      page.tsx              # strona główna — 8 sekcji
+    design-system/          # dokumentacja systemu (noindex)
+      layout.tsx
+      page.tsx
+  components/
+    layout/                 # Navbar, Footer
+    sections/               # Hero, ClientLogos, Features, Portfolio, StatCard,
+                            # Products, Testimonials, Faq, BlogTeaser
+    ui/                     # Button, Tag, ArrowLink, form (Field/Input/Textarea/
+                            # Select/Checkbox/Radio), Notification, StatusBadge,
+                            # Accordion, Tabs, Modal (default/alert/sheet),
+                            # ContextMenu, Upload, Calendar + TimePicker,
+                            # navigation (Breadcrumbs/Pagination/SpecTable),
+                            # cards (MainCard/AccountCard/StatTile/Sparkline/Redline)
+    ds/                     # DsShell, BrandStructure, ComponentDemos, prymitywy
+  content/
+    site.ts                 # nawigacja, dane kontaktowe, stopka
+    home.ts                 # treść strony głównej (docelowo z CMS)
+    design-system.ts        # tokeny: kolory, typografia, siatka, elevation
+public/img/                 # assety wyeksportowane z Figmy
+public/img/icons/           # 23 ikony brandowe (po czyszczeniu)
+scripts/clean-icons.py      # usuwa siatkę konstrukcyjną z eksportów ikon
+```
 
-## Learn More
+## Źródła projektowe
 
-To learn more about Next.js, take a look at the following resources:
+| Co | Gdzie |
+| --- | --- |
+| Makieta strony | Figma `WEB_SD` — `Eac6vCoNUrtCNHPYk1jxKj`, sekcja „strona główna” → frame `home` (`367:1111`) |
+| Tokeny marki | Figma `SD: Brand system` — `BgAlcJRq30PJKjJLfehJRY`, kolekcja zmiennych `SportData` + style tekstowe |
+| SD Park | logotyp z brandbooka (`755:739`); wersja na ciemne tło wygenerowana przez podmianę wordmarku na `#fbfbfb` — tak jak w brandbooku |
+| Ton, ikony, fotografia | strony „Brand voice” (`101:9`), „Ikony” (`1:21`), „Fotografia” (`1:23`) w pliku `SD_Brand system 2025` — `mDHG5HLRBIJbjxijWH7EH1` |
+| Prezentacje i dane | sekcja `5650:5679` oraz strona „Wizualizacja danych” (`1:30`) |
+| Karta produktu | strona „Karty produktów” (`1:38`), format A4 595 × 842 |
+| Nazewnictwo tokenów | schemat `619:901` w pliku `SD: Brand system` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Assety pobrano jako eksporty węzłów (`download_assets`) i przekonwertowano do
+JPEG tam, gdzie to zdjęcia — katalog `public/img` waży ok. 1,8 MB.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Tokeny
 
-## Deploy on Vercel
+Wszystkie tokeny żyją w bloku `@theme` w `src/app/globals.css`, dzięki czemu
+nazwa zmiennej z Figmy prowadzi wprost do klasy Tailwinda:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Figma | CSS | Klasa |
+| --- | --- | --- |
+| `color/brand/main/orange-700-brand` | `--color-brand-700` | `bg-brand-700` |
+| `color/neutral/gray-600` | `--color-gray-600` | `text-gray-600` |
+| `color/brand/main/orange-50` | `--color-brand-50` | `bg-brand-50` |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+System ma **jeden akcent** — pomarańcz `#ed7c00` z podkreślenia w logotypie.
+Ten sam kolor jest w pliku logotypu Sport Data i SD Park, więc marki nie mają
+osobnych motywów. Wartości `--brand--orange: #ff9119` i pokrewne, zastane
+w CSS sdpark.pl, są rozjazdem do podmiany — lista jest w sekcji „Marki
+i logotypy” na stronie design systemu.
+
+## Podejście responsywne
+
+Style bazowe są mobilne, warianty dokładamy w górę: `sm` 640 · `md` 768 ·
+`lg` 1024 · `xl` 1280. Kontener (`container-page`) rośnie z 16 px do 64 px
+marginesu przy maksymalnej szerokości 1440 px — czyli docelowej szerokości
+makiety. Typografia idzie parami: skala `header/mobile` jest domyślna,
+`header/web` włącza się od `lg`.
+
+## Uwagi z makiety uwzględnione w kodzie
+
+- W navbarze docelowo dojdzie wyszukiwarka, przełącznik języka i rozwijane menu
+  — struktura `navLinks` przyjmuje już pole `children`.
+- Tagi produktów są powiązane z konkretnym modelem urządzenia, dlatego `Tag`
+  przyjmuje opcjonalny `href`.
+- Opinie linkują do wpisu w Google; gdy brakuje zdjęcia lub stanowiska, wiersz
+  autora się nie renderuje.
+- Licznik statystyk („2.3 → 2.4 → 2.5”) rozwija się po wejściu w widok, a przy
+  `prefers-reduced-motion` pokazuje od razu wartość docelową.
+
+## Ikony
+
+Eksport ikony z brandbooka zawiera siatkę konstrukcyjną (niebieskie i czerwone
+prowadnice), przez którą rysunek jest nieczytelny. Po pobraniu przepuszczamy
+pliki przez skrypt:
+
+```bash
+python3 scripts/clean-icons.py public/img/icons
+```
+
+Skrypt usuwa grupę `App Icon Grid`, podkład i prowadnice, a wszystkie odcienie
+pomarańczu sprowadza do `#ED7C00`. Ikona bez rysunku po czyszczeniu (czyli taka,
+która w źródle była samą siatką) nie trafia do zestawu.
+
+## Do zrobienia
+
+- Podstrony z sekcji CMS w Figmie: produkty, produkt, usługa, blog, wpis,
+  realizacje, o nas, kontakt, polityka prywatności, centrum pomocy.
+- Podpięcie CMS-a pod `src/content`.
+- Podmiana zastanych kolorów na sdpark.pl na tokeny systemowe (lista rozjazdów
+  jest na `/design-system`).

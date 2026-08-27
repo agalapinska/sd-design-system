@@ -1,0 +1,3 @@
+# Materiał wewnętrzny — nie chcemy go w wynikach wyszukiwania.
+User-agent: *
+Disallow: /

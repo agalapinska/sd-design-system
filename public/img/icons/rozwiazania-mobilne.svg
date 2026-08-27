@@ -1,0 +1,18 @@
+<svg width="167" height="167" viewBox="0 0 167 167" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon_167x167">
+<g id="Group 81">
+<path id="Vector 202" d="M54.5 50.5H112" stroke="#ED7C00" stroke-width="5"/>
+<g id="Frame 2">
+<path id="Vector 203" d="M76 42.5H86" stroke="#ED7C00" stroke-width="5" stroke-linecap="round"/>
+<circle id="Ellipse 33" cx="93.5" cy="42.5" r="2.5" fill="#ED7C00"/>
+</g>
+<circle id="Ellipse 32" cx="83" cy="124" r="2.5" fill="#ED7C00" stroke="#ED7C00" stroke-width="3"/>
+<path id="Subtract" fill-rule="evenodd" clip-rule="evenodd" d="M95.798 111.5H54V116.5H94.4149L95.798 111.5ZM100.176 116.5L101.579 111.5H111.5V116.5H100.176Z" fill="#ED7C00"/>
+<path id="Subtract_2" fill-rule="evenodd" clip-rule="evenodd" d="M104 37H62C59.2386 37 57 39.2386 57 42V126C57 128.761 59.2386 131 62 131H104C106.761 131 109 128.761 109 126V42C109 39.2386 106.761 37 104 37ZM62 32C56.4772 32 52 36.4772 52 42V126C52 131.523 56.4772 136 62 136H104C109.523 136 114 131.523 114 126V42C114 36.4772 109.523 32 104 32H62Z" fill="#ED7C00"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_1_21">
+</clipPath>
+</defs>
+</svg>
