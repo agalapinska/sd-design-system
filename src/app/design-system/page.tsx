@@ -683,7 +683,7 @@ export default function DesignSystemPage() {
         <div className="mb-10 border border-[#e0e0e0] bg-[#050505] p-8">
           <div className="mb-6 flex items-baseline justify-between border-b border-[#373737] pb-4">
             <p className="text-base text-white">W liczbach</p>
-            <p className="text-right font-mono text-[11px] leading-4 text-[#8d8d8d]">
+            <p className="text-right text-[11px] leading-4 text-[#8d8d8d]">
               2025
               <br />O nas
             </p>
@@ -728,13 +728,16 @@ export default function DesignSystemPage() {
             <SubHeading note="Trzy warianty i dwa rozmiary. Główny zawsze jeden na sekcję — to on niesie akcję nadrzędną.">
               Button
             </SubHeading>
-            <Preview label="button / primary · secondary · link" description="Rozmiar lg (domyślny) i md dla akcji w stopce sekcji.">
+            <Preview label="button / primary · secondary · danger · link" description="Rozmiar lg (domyślny) i md dla akcji w stopce sekcji.">
               <Button href="#komponenty">Zadzwoń</Button>
               <Button href="#komponenty" variant="secondary">
                 Zapytaj o ofertę
               </Button>
               <Button href="#komponenty" size="md">
                 Zobacz wszystkie urządzenia
+              </Button>
+              <Button variant="danger" size="md">
+                Usuń obiekt
               </Button>
               <Button variant="link">Link</Button>
               <Button disabled>Niedostępny</Button>
@@ -1101,6 +1104,7 @@ export default function DesignSystemPage() {
       >
         <div className="mb-10 grid gap-8 lg:grid-cols-[320px_minmax(0,1fr)]">
           {/* Makieta karty w proporcji A4 */}
+          <figure className="flex flex-col gap-2">
           <div className="flex aspect-[595/842] w-full flex-col border border-[#e0e0e0] bg-white p-5 shadow-card">
             <div className="flex items-start justify-between">
               <Image src="/img/logo-sportdata.svg" alt="Sport Data" width={110} height={28} className="h-5 w-auto" />
@@ -1130,6 +1134,11 @@ export default function DesignSystemPage() {
               biuro@sportdata.pl · tel. 508 582 856 · sportdata.pl · wersja 06/2025
             </div>
           </div>
+            <figcaption className="text-xs leading-5 text-[#6f6f6f]">
+              Makieta układu. W polu wizualizacji docelowo render na jasnym tle — tutaj zdjęcie
+              zastępcze z katalogu.
+            </figcaption>
+          </figure>
 
           <div>
             <SubHeading note="Sześć bloków, zawsze w tej samej kolejności.">Anatomia</SubHeading>
@@ -1162,7 +1171,7 @@ export default function DesignSystemPage() {
         <div className="mb-10 aspect-video w-full overflow-hidden border border-[#e0e0e0] bg-[#050505] p-6 lg:p-10">
           <div className="flex items-baseline justify-between border-b border-[#373737] pb-3">
             <p className="text-sm text-white lg:text-base">W liczbach</p>
-            <p className="text-right font-mono text-[9px] leading-3 text-[#8d8d8d] lg:text-[11px] lg:leading-4">
+            <p className="text-right text-[9px] leading-3 text-[#8d8d8d] lg:text-[11px] lg:leading-4">
               2025
               <br />O nas
             </p>

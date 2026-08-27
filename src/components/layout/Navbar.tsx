@@ -45,7 +45,7 @@ export default function Navbar() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-lg font-medium tracking-[0.04em] text-black transition-colors hover:text-brand-700 xl:text-xl"
+                  className="-my-2 inline-flex items-center py-2 text-lg font-medium tracking-[0.04em] text-black transition-colors hover:text-brand-700 xl:text-xl"
                 >
                   {link.label}
                 </Link>

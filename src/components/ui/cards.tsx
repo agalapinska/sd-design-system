@@ -27,7 +27,7 @@ export function MainCard({
   action: string;
 }) {
   return (
-    <article className="group flex w-full flex-col overflow-hidden border border-gray-100 bg-white transition-shadow hover:shadow-card">
+    <article className="group relative flex w-full flex-col overflow-hidden border border-gray-100 bg-white transition-shadow hover:shadow-card">
       <div className="relative aspect-16/9 overflow-hidden">
         <Image
           src={image}

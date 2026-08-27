@@ -12,7 +12,7 @@ export default function ArrowLink({ href, children, className = "" }: Props) {
   return (
     <Link
       href={href}
-      className={`group inline-flex items-center gap-2 font-display text-base font-semibold leading-6 text-brand-700 transition-colors hover:text-brand-900 ${className}`}
+      className={`group -my-2 inline-flex min-h-11 items-center gap-2 py-2 font-display text-base font-semibold leading-6 text-brand-700 transition-colors hover:text-brand-900 ${className}`}
     >
       {children}
       <Image

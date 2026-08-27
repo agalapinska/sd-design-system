@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "link";
+type Variant = "primary" | "secondary" | "danger" | "link";
 type Size = "md" | "lg";
 
 const base =
@@ -12,6 +12,8 @@ const variants: Record<Variant, string> = {
     "border border-brand-500 bg-brand-700 text-white shadow-brand hover:bg-brand-600 active:bg-brand-900",
   secondary:
     "border border-[#efefef] bg-white text-gray-600 shadow-soft hover:border-gray-200 hover:text-gray-900",
+  // Akcja nieodwracalna: kolor funkcyjny „error”, nigdy pomarańcz marki.
+  danger: "border border-[#c60000] bg-[#c60000] text-white hover:bg-[#f70000] active:bg-[#630000]",
   link: "text-brand-700 hover:text-brand-900",
 };
 

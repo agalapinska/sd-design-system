@@ -128,7 +128,7 @@ export function Checkbox({ label, hint, className = "", ...props }: ChoiceProps)
       <input
         type="checkbox"
         {...props}
-        className="mt-0.5 size-5 shrink-0 appearance-none rounded-sm border border-gray-200 bg-white bg-center bg-no-repeat transition-colors checked:border-brand-700 checked:bg-brand-700 checked:[background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22white%22 stroke-width=%223%22><path d=%22m5 12 5 5 9-9%22/></svg>')]"
+        className="field-checkbox mt-0.5 size-5 shrink-0 appearance-none rounded-sm border border-gray-200 bg-white transition-colors checked:border-brand-700 checked:bg-brand-700"
       />
       <span className="flex flex-col">
         <span className="text-base leading-6 text-gray-800">{label}</span>

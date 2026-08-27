@@ -106,7 +106,7 @@ export function ModalDemos() {
             <Button size="md" variant="secondary" onClick={close}>
               Zostaw
             </Button>
-            <Button size="md" onClick={close} className="!border-[#c60000] !bg-[#c60000] !shadow-none">
+            <Button size="md" variant="danger" onClick={close}>
               Usuń obiekt
             </Button>
           </>

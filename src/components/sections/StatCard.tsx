@@ -48,7 +48,7 @@ export default function StatCard({ steps, text, unit }: Props) {
       className="flex flex-1 items-center gap-4 rounded-lg border border-gray-50 bg-white p-3 shadow-card lg:gap-5"
     >
       <div
-        className={`flex flex-col px-2 text-[44px] font-bold leading-[0.72] tracking-[-0.03em] tabular-nums transition-all duration-700 ease-out sm:text-[56px] lg:text-[64px] ${
+        className={`flex flex-col px-2 py-2 text-[44px] font-bold leading-[0.72] tracking-[-0.03em] tabular-nums transition-all duration-700 ease-out sm:text-[56px] lg:text-[64px] ${
           rolled ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
         }`}
       >

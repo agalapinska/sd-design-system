@@ -27,16 +27,23 @@ const contactBlocks = [
 
 export default function Footer() {
   return (
-    <footer className="relative isolate overflow-hidden bg-black text-white">
+    <footer className="relative overflow-hidden bg-gray-900 text-white">
+      {/*
+        Tło z makiety: poświata w kolorze marki w lewym dolnym rogu i cieplejszy
+        narożnik po prawej u góry. Kadrujemy od lewej dolnej krawędzi, żeby przy
+        wysokiej stopce na telefonie poświata została w kadrze.
+      */}
       <Image
-        src="/img/footer-bg.png"
+        src="/img/footer-bg.jpg"
         alt=""
         fill
         aria-hidden
-        className="-z-10 object-cover"
+        priority={false}
+        sizes="100vw"
+        className="object-cover object-left-bottom"
       />
 
-      <div className="container-page section-y flex flex-col gap-12 lg:gap-16">
+      <div className="relative container-page section-y flex flex-col gap-12 lg:gap-16">
         <div className="flex flex-col gap-12 lg:flex-row lg:gap-10">
           <div className="flex flex-col gap-12 lg:w-[864px] lg:gap-20">
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-3">

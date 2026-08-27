@@ -78,6 +78,20 @@
   }
 }
 
+@layer components {
+  /*
+   * Znacznik zaznaczenia w checkboxie. Trzymamy go tutaj, a nie w arbitralnej
+   * klasie Tailwinda — data-URI ze spacjami rozbija parser klas i reguła
+   * po cichu nie powstaje.
+   */
+  .field-checkbox:checked {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-9'/%3E%3C/svg%3E");
+    background-size: 0.75rem 0.75rem;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+}
+
 @utility container-page {
   /* Kontener treści: mobile-first, docelowo 1440px z paddingiem 64px jak w Figmie. */
   margin-inline: auto;
