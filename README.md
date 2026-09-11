@@ -22,6 +22,7 @@ npm run dev
 ```
 
 Strona główna: `http://localhost:3000` · Design system: `http://localhost:3000/design-system`
+· Tracker finansów: `http://localhost:3000/portfel`
 
 Build produkcyjny pod Pages (z prefiksem ścieżki) odtworzysz lokalnie tak:
 
@@ -45,6 +46,9 @@ src/
     design-system/          # dokumentacja systemu (noindex)
       layout.tsx
       page.tsx
+    portfel/                # prywatny tracker finansów (noindex)
+      layout.tsx
+      page.tsx
   components/
     layout/                 # Navbar, Footer
     sections/               # Hero, ClientLogos, Features, Portfolio, StatCard,
@@ -56,6 +60,9 @@ src/
                             # navigation (Breadcrumbs/Pagination/SpecTable),
                             # cards (MainCard/AccountCard/StatTile/Sparkline/Redline)
     ds/                     # DsShell, BrandStructure, ComponentDemos, prymitywy
+    portfel/                # tracker: zakładki, wykresy (recharts), ostrzeżenie o progu
+  lib/
+    portfel/                # model danych, obliczenia, zapis w localStorage
   content/
     site.ts                 # nawigacja, dane kontaktowe, stopka
     home.ts                 # treść strony głównej (docelowo z CMS)
@@ -64,6 +71,36 @@ public/img/                 # assety wyeksportowane z Figmy
 public/img/icons/           # 23 ikony brandowe (po czyszczeniu)
 scripts/clean-icons.py      # usuwa siatkę konstrukcyjną z eksportów ikon
 ```
+
+## Prywatny tracker finansów — `/portfel`
+
+Osobne narzędzie doklejone do tego repozytorium, niepowiązane z treścią strony:
+portfel inwestycyjny, konta oszczędnościowe, kredyty i raty, opłaty stałe,
+budżet domowy, podatek giełdowy (PIT-38) i symulacja rocznego PIT według skali.
+
+Co liczy:
+
+- **Portfel** — wycena metodą średniego kosztu, alokacja vs cele, rebalancing.
+- **Oszczędności** — odsetki z kapitalizacją i podatkiem Belki, prognoza na 12
+  miesięcy, przypomnienie o kończącej się promocji.
+- **Zobowiązania** — harmonogram kredytu (podział raty na odsetki i kapitał,
+  liczba rat do końca, wpływ nadpłaty), raty 0%, leasingi, opłaty cykliczne.
+- **Budżet** — plan vs rzeczywistość w miesiącu, stopa oszczędności, wczytanie
+  opłat stałych i rat z definicji globalnych jednym kliknięciem.
+- **PIT roczny** — skala 12/32% z kwotą zmniejszającą, ulga dla młodych, ulga
+  prorodzinna, danina solidarnościowa oraz porównanie rozliczenia osobnego
+  i wspólnego z małżonkiem.
+- **Ostrzeżenie o drugim progu** — pasek na dashboardzie, w budżecie i w PIT,
+  z kwotą nadwyżki ponad 120 000 zł i podatkiem, który ta nadwyżka kosztuje.
+
+Dane siedzą wyłącznie w `localStorage` przeglądarki — strona jest eksportem
+statycznym, więc nie ma dokąd ich wysłać. Nie synchronizują się między
+urządzeniami; kopię robi się przyciskiem „Kopia (JSON)” w nagłówku. Strona ma
+`noindex` i nie jest podlinkowana z nawigacji, ale adres jest publiczny: kto zna
+link, ten wejdzie (zobaczy pustą aplikację, bo dane są po stronie przeglądarki).
+
+Wyliczenia podatkowe odpowiadają stanowi na 2025/2026 i są pomocnicze, nie są
+poradą podatkową.
 
 ## Źródła projektowe
 
